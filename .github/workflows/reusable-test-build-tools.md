@@ -2,7 +2,7 @@
 
 Reusable workflow for testing pnpm based Node.js projects against a build tool package version.
 
-The workflow checks out the repository, installs dependencies with pnpm, adds one build tool package as a dev dependency, then runs build, test, and typecheck commands. Callers can put a matrix around the reusable workflow to test multiple build tools.
+The workflow checks out the repository, installs dependencies with pnpm, adds one build tool package as a dev dependency, then runs build, test, and typecheck commands. Each command can be toggled or renamed by the caller. Callers can put a matrix around the reusable workflow to test multiple build tools.
 
 ## Usage
 
@@ -50,6 +50,17 @@ jobs:
       tool-version: ${{ matrix.tool.version }}
 ```
 
+## Skipping Typecheck
+
+The workflow adds the build tool only at the workspace root. Workspace packages that pin their own version, such as examples using a pnpm catalog, keep that version. Two copies of the build tool's types can then fail typecheck even when the build and tests pass. Set `typecheck: false` to check runtime behavior only.
+
+```yaml
+    with:
+      tool-name: ${{ matrix.tool.name }}
+      tool-version: ${{ matrix.tool.version }}
+      typecheck: false
+```
+
 ## Inputs
 
 | Name | Type | Default | Description |
@@ -64,8 +75,11 @@ jobs:
 | `registry-url` | `string` | `""` | Registry URL to configure for authentication. |
 | `scope` | `string` | `""` | Scope for authenticating against scoped registries. |
 | `install-args` | `string` | `""` | Additional arguments passed to `pnpm install`. |
+| `build` | `boolean` | `true` | Run the build step. |
 | `build-script` | `string` | `build` | Arguments passed to `pnpm` for the build step. |
+| `test` | `boolean` | `true` | Run the test step. |
 | `test-script` | `string` | `test` | Arguments passed to `pnpm` for the test step. |
+| `typecheck` | `boolean` | `true` | Run the typecheck step. |
 | `typecheck-script` | `string` | `typecheck` | Arguments passed to `pnpm` for the typecheck step. |
 
 ## Secrets
@@ -88,7 +102,7 @@ The caller job should grant `contents: read` because the reusable workflow check
 
 | Job | Description |
 | --- | --- |
-| `test-build-tools` | Installs dependencies, adds the selected build tool as a dev dependency with `pnpm add -Dw`, then runs build, test, and typecheck. |
+| `test-build-tools` | Installs dependencies, adds the selected build tool as a dev dependency with `pnpm add -Dw`, then runs the enabled build, test, and typecheck steps. |
 
 ## Notable Behavior
 
