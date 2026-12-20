@@ -96,7 +96,7 @@ jobs:
       contents: read
     steps:
       - name: setup
-        uses: luxass/shared-workflows/actions/setup@8e84402c426badbcb2e7db5a88fd69eb41b5313f # actions/setup/v0.1.6
+        uses: luxass/shared-workflows/actions/setup@3dbad4e66fe17f858e60d4b8d75b1c5404248af1 # actions/setup/v0.1.7
         with:
           node-version: ${{ inputs.node-version }}
           node-version-file: ${{ inputs.node-version-file }}
