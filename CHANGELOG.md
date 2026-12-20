@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.18.0](https://github.com/luxass/shared-workflows/compare/v0.17.1...v0.18.0) (2026-12-20)
+
+
+### Features
+
+* **test-build-tools:** add build, test, and typecheck toggles ([#99](https://github.com/luxass/shared-workflows/issues/99)) ([aac9215](https://github.com/luxass/shared-workflows/commit/aac92157ee3674bda5be2896295b421e9488aae6))
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/setup to actions/setup/v0.1.7 ([#102](https://github.com/luxass/shared-workflows/issues/102)) ([0cc0053](https://github.com/luxass/shared-workflows/commit/0cc00539b7d49ac5a396021e6bac7cd71087bb86))
+* **deps:** update github actions ([#97](https://github.com/luxass/shared-workflows/issues/97)) ([f23578a](https://github.com/luxass/shared-workflows/commit/f23578a71fee9c3c47610f236810782fdc4264af))
+* **main:** release actions/setup 0.1.7 ([#101](https://github.com/luxass/shared-workflows/issues/101)) ([3dbad4e](https://github.com/luxass/shared-workflows/commit/3dbad4e66fe17f858e60d4b8d75b1c5404248af1))
+
 ## [0.17.1](https://github.com/luxass/shared-workflows/compare/v0.17.0...v0.17.1) (2026-11-24)
 
 
