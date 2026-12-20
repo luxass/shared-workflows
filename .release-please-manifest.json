@@ -1,5 +1,5 @@
 {
   ".": "0.17.1",
-  "actions/setup": "0.1.6",
+  "actions/setup": "0.1.7",
   "actions/run-pnpm": "0.2.1"
 }

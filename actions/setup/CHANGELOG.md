@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.7](https://github.com/luxass/shared-workflows/compare/actions/setup/v0.1.6...actions/setup/v0.1.7) (2026-12-20)
+
+
+### Miscellaneous Chores
+
+* **deps:** update github actions ([#97](https://github.com/luxass/shared-workflows/issues/97)) ([f23578a](https://github.com/luxass/shared-workflows/commit/f23578a71fee9c3c47610f236810782fdc4264af))
+
 ## [0.1.6](https://github.com/luxass/shared-workflows/compare/actions/setup/v0.1.5...actions/setup/v0.1.6) (2026-11-19)
 
 
