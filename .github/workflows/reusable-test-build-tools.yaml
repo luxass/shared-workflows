@@ -51,15 +51,30 @@ on:
         type: string
         default: ""
         required: false
+      build:
+        description: "Run the build step"
+        type: boolean
+        default: true
+        required: false
       build-script:
         description: "Arguments passed to pnpm for the build step"
         type: string
         default: "build"
         required: false
+      test:
+        description: "Run the test step"
+        type: boolean
+        default: true
+        required: false
       test-script:
         description: "Arguments passed to pnpm for the test step"
         type: string
         default: "test"
+        required: false
+      typecheck:
+        description: "Run the typecheck step"
+        type: boolean
+        default: true
         required: false
       typecheck-script:
         description: "Arguments passed to pnpm for the typecheck step"
@@ -102,16 +117,19 @@ jobs:
           pnpm add -Dw "$TOOL_NAME@$TOOL_VERSION"
 
       - name: build
+        if: ${{ inputs.build }}
         uses: luxass/shared-workflows/actions/run-pnpm@82c9e3625f7959ea6b3ddd2014a8a095a269e8f7 # actions/run-pnpm/v0.2.1
         with:
           args: ${{ inputs.build-script }}
 
       - name: test
+        if: ${{ inputs.test }}
         uses: luxass/shared-workflows/actions/run-pnpm@82c9e3625f7959ea6b3ddd2014a8a095a269e8f7 # actions/run-pnpm/v0.2.1
         with:
           args: ${{ inputs.test-script }}
 
       - name: typecheck
+        if: ${{ inputs.typecheck }}
         uses: luxass/shared-workflows/actions/run-pnpm@82c9e3625f7959ea6b3ddd2014a8a095a269e8f7 # actions/run-pnpm/v0.2.1
         with:
           args: ${{ inputs.typecheck-script }}
