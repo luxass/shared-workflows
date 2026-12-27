@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.0](https://github.com/luxass/shared-workflows/compare/v0.18.0...v0.19.0) (2026-12-27)
+
+
+### Features
+
+* **test:** run runner and Node.js matrices with one result check ([#98](https://github.com/luxass/shared-workflows/issues/98)) ([720432c](https://github.com/luxass/shared-workflows/commit/720432c53597a04da22ec29164576ab9d79b86b5))
+
 ## [0.18.0](https://github.com/luxass/shared-workflows/compare/v0.17.1...v0.18.0) (2026-12-20)
 
 
